@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "minecraft:block/frosted_ice_1"
+      "model": "fragile_ice:block/impacted_ice"
     }
   }
 }
