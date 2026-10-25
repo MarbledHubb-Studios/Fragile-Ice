@@ -41,17 +41,17 @@ public class IceCrackingEvent {
         Level level = event.getEntity().getCommandSenderWorld();
         BlockPos pos = event.getEntity().getOnPos();
 
-        if (!entity.isSteppingCarefully()) {
-            if (state.is(Blocks.ICE)) {
-                if (event.getDistance() > 6) {
-                    playIceCrackSound(level, pos);
-                    level.setBlock(pos, ModBlocks.FRACTURED_ICE.get().defaultBlockState(), 1);
-                } else if (event.getDistance() < 6) {
-                    playIceCrackSound(level, pos);
-                    level.setBlock(pos, ModBlocks.IMPACTED_ICE.get().defaultBlockState(), 1);
-                }
+        if (state.is(Blocks.ICE) || state.is(ModBlocks.IMPACTED_ICE.get())) {
+            if (event.getDistance() > 6) {
+                playIceCrackSound(level, pos);
+                level.setBlock(pos, ModBlocks.FRACTURED_ICE.get().defaultBlockState(), 1);
+            } else if (event.getDistance() < 6 && !entity.isSteppingCarefully()) {
+                playIceCrackSound(level, pos);
+                level.setBlock(pos, ModBlocks.IMPACTED_ICE.get().defaultBlockState(), 1);
             }
+        }
 
+        if (!entity.isSteppingCarefully()) {
             if (state.is(ModBlocks.IMPACTED_ICE.get())) {
                 playIceCrackSound(level, pos);
                 level.setBlock(pos, ModBlocks.CRACKED_ICE.get().defaultBlockState(), 1);

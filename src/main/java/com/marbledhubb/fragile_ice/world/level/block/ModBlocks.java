@@ -18,9 +18,9 @@ import java.util.function.Supplier;
 public class ModBlocks {
     public static DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, FragileIce.MOD_ID);
 
-    public static final RegistryObject<Block> IMPACTED_ICE = registerBlock("impacted_ice", () -> new IceBlock(BlockBehaviour.Properties.copy(Blocks.ICE).noOcclusion()));
-    public static final RegistryObject<Block> CRACKED_ICE = registerBlock("cracked_ice", () -> new IceBlock(BlockBehaviour.Properties.copy(Blocks.ICE).noOcclusion()));
-    public static final RegistryObject<Block> FRACTURED_ICE = registerBlock("fractured_ice", () -> new IceBlock(BlockBehaviour.Properties.copy(Blocks.ICE).noOcclusion()));
+    public static final RegistryObject<Block> IMPACTED_ICE = registerBlock("impacted_ice", () -> new IceBlock(BlockBehaviour.Properties.copy(Blocks.ICE).noOcclusion().randomTicks()));
+    public static final RegistryObject<Block> CRACKED_ICE = registerBlock("cracked_ice", () -> new IceBlock(BlockBehaviour.Properties.copy(Blocks.ICE).noOcclusion().randomTicks()));
+    public static final RegistryObject<Block> FRACTURED_ICE = registerBlock("fractured_ice", () -> new IceBlock(BlockBehaviour.Properties.copy(Blocks.ICE).noOcclusion().randomTicks()));
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);
