@@ -45,12 +45,13 @@ public class IceCrackingEvent {
             if (event.getDistance() > 4) {
                 playIceCrackSound(level, pos);
                 level.setBlock(pos, ModBlocks.FRACTURED_ICE.get().defaultBlockState(), 1);
+
             } else if (event.getDistance() < 4 && !entity.isSteppingCarefully()) {
                 playIceCrackSound(level, pos);
                 level.setBlock(pos, ModBlocks.IMPACTED_ICE.get().defaultBlockState(), 1);
             }
-        }
 
+        }
         if (!entity.isSteppingCarefully()) {
             if (state.is(ModBlocks.IMPACTED_ICE.get())) {
                 playIceCrackSound(level, pos);
