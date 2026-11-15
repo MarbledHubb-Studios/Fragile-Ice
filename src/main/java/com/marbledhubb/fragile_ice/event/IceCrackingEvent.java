@@ -4,6 +4,7 @@ import com.marbledhubb.fragile_ice.world.level.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -27,47 +28,34 @@ public class IceCrackingEvent {
         Level level = event.getEntity().getCommandSenderWorld();
         BlockPos pos = event.getEntity().getOnPos();
 
-//        if (!entity.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(entity)) {
-//            if (!entity.isSteppingCarefully()) {
-//
-//            }
-//        }
+        if (!entity.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(entity)) {
+            if (!entity.isSteppingCarefully()) {
+                if (state.is(Blocks.ICE)) {
+                    if (!entity.isSteppingCarefully()) {
+                        playIceCrackSound(level, pos);
+                        level.setBlock(pos, ModBlocks.CRACKED_ICE.get().defaultBlockState(), 0);
+                    }
+                }
+            }
+        }
     }
 
     @SubscribeEvent
     public static void jumpIceCracking(LivingFallEvent event) {
-        BlockState state = event.getEntity().getBlockStateOn();
-        LivingEntity entity = event.getEntity();
-        Level level = event.getEntity().getCommandSenderWorld();
-        BlockPos pos = event.getEntity().getOnPos();
-
-        if (state.is(Blocks.ICE)) {
-            if (event.getDistance() > 4) {
-                playIceCrackSound(level, pos);
-                level.setBlock(pos, ModBlocks.FRACTURED_ICE.get().defaultBlockState(), 1);
-
-            } else if (event.getDistance() < 4 && !entity.isSteppingCarefully()) {
-                playIceCrackSound(level, pos);
-                level.setBlock(pos, ModBlocks.IMPACTED_ICE.get().defaultBlockState(), 1);
-            }
-
-        }
-        if (!entity.isSteppingCarefully()) {
-            if (state.is(ModBlocks.IMPACTED_ICE.get())) {
-                playIceCrackSound(level, pos);
-                level.setBlock(pos, ModBlocks.CRACKED_ICE.get().defaultBlockState(), 1);
-
-            }
-            if (state.is(ModBlocks.CRACKED_ICE.get())) {
-                playIceCrackSound(level, pos);
-                level.setBlock(pos, ModBlocks.FRACTURED_ICE.get().defaultBlockState(), 1);
-
-            }
-            if (state.is(ModBlocks.FRACTURED_ICE.get())) {
-                level.destroyBlock(pos, true);
-
-            }
-        }
+//        BlockState state = event.getEntity().getBlockStateOn();
+//        LivingEntity entity = event.getEntity();
+//        Level level = event.getEntity().getCommandSenderWorld();
+//        BlockPos pos = event.getEntity().getOnPos();
+//
+//        if (state.is(Blocks.ICE)) {
+//            if (event.getDistance() > 4) {
+//                playIceCrackSound(level, pos);
+//                level.setBlock(pos, ModBlocks.CRACKED_ICE.get().defaultBlockState(), 2);
+//
+//            } else if (event.getDistance() < 4 && !entity.isSteppingCarefully()) {
+//                level.destroyBlock(pos, false);
+//            }
+//        }
     }
 }
 

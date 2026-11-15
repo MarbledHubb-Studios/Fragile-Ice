@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "fragile_ice:block/cracked_ice"
+    "cracked_stage=0": {
+      "model": "fragile_ice:block/cracked_ice_0"
+    },
+    "cracked_stage=1": {
+      "model": "fragile_ice:block/cracked_ice_1"
+    },
+    "cracked_stage=2": {
+      "model": "fragile_ice:block/cracked_ice_2"
     }
   }
 }

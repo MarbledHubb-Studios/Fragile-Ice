@@ -1,5 +1,3 @@
 {
-  "block.fragile_ice.impacted_ice": "Impacted Ice",
-  "block.fragile_ice.cracked_ice": "Cracked Ice",
-  "block.fragile_ice.fractured_ice": "Fractured Ice"
+  "block.fragile_ice.cracked_ice": "Cracked Ice"
 }
