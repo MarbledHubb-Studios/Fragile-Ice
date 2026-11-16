@@ -1,7 +1,9 @@
 package com.marbledhubb.fragile_ice.event;
 
 import com.marbledhubb.fragile_ice.world.level.block.ModBlocks;
+import com.marbledhubb.fragile_ice.world.level.block.custom.CrackedIceBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -23,21 +25,20 @@ public class IceCrackingEvent {
 
     @SubscribeEvent
     public static void iceCracking(LivingEvent.LivingTickEvent event) {
-        BlockState state = event.getEntity().getBlockStateOn();
         LivingEntity entity = event.getEntity();
-        Level level = event.getEntity().getCommandSenderWorld();
-        BlockPos pos = event.getEntity().getOnPos();
+        Level level = entity.level();
+        if (!(level instanceof ServerLevel serverLevel)) return;
 
-        if (!entity.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(entity)) {
-            if (!entity.isSteppingCarefully()) {
-                if (state.is(Blocks.ICE)) {
-                    if (!entity.isSteppingCarefully()) {
-                        playIceCrackSound(level, pos);
-                        level.setBlock(pos, ModBlocks.CRACKED_ICE.get().defaultBlockState(), 0);
-                    }
-                }
-            }
-        }
+        BlockPos pos = entity.getOnPos();
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(Blocks.ICE)) return;
+
+        if (entity.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(entity)) return;
+        if (entity.isSteppingCarefully()) return;
+
+        playIceCrackSound(level, pos);
+        level.setBlock(pos, ModBlocks.CRACKED_ICE.get().defaultBlockState(), 3);
+        serverLevel.scheduleTick(pos, ModBlocks.CRACKED_ICE.get(), CrackedIceBlock.TICK_DELAY);
     }
 
     @SubscribeEvent
