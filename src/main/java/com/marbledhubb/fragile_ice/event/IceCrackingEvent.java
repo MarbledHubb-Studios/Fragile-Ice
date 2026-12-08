@@ -24,11 +24,11 @@ public class IceCrackingEvent {
     }
 
     @SubscribeEvent
-    public static void iceCracking(EntityTickEvent.Pre event) {
+    public static void iceCracking(EntityTickEvent.Post event) {
 
 
-        Entity livingEntity = event.getEntity();
-        if (livingEntity instanceof LivingEntity) return;
+        Entity entity = event.getEntity();
+        if (!(entity instanceof LivingEntity livingEntity)) return;
 
         Level level = livingEntity.level();
         if (!(level instanceof ServerLevel serverLevel)) return;
@@ -37,8 +37,7 @@ public class IceCrackingEvent {
         BlockState state = level.getBlockState(pos);
         if (!state.is(Blocks.ICE)) return;
 
-        //TODO see fragile ice task post in discord for more info. Trying to check with if (livingEntity instanceof LivingEntity) return; but it doesnt work as livingEntity.getItemBySlot() searches in the normal entity class, not LivingEntity
-        //if (livingEntity.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(livingEntity)) return;
+        if (livingEntity.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(livingEntity)) return;
         if (livingEntity.isSteppingCarefully()) return;
 
         playIceCrackSound(level, pos);
