@@ -49,7 +49,7 @@ public class FragileIce {
         }
     }
 
-    private void addCreativeModeTabEntry(BuildCreativeModeTabContentsEvent event, DeferredItem<Item> item)
+    private void addCreativeModeTabEntry(BuildCreativeModeTabContentsEvent event, DeferredItem<BlockItem> item)
     {
         ItemStack itemStack = item.get().getDefaultInstance();
         event.insertAfter(Items.ICE.getDefaultInstance(), itemStack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);

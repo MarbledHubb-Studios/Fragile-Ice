@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fragile_ice:item/cracked_ice"
+  }
+}
