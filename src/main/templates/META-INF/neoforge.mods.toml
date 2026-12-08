@@ -9,9 +9,9 @@ displayName="${mod_name}"
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/"
 logoFile="fragile_ice_icon.png"
 credits="MarbledHubb Studios"
-authors="${mod_authors}"
+authors="MarbledNull, WereF0X, Aimiwi"
 
-description='''${mod_description}'''
+description='''A mod that adds an Ice cracking mechanic.'''
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
