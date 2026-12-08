@@ -1,7 +1,8 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/"
+
+issueTrackerURL="https://marbledhubb.com/report-a-bug"
 
 [[mods]]
 modId="${mod_id}"
