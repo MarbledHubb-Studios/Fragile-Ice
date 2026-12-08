@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "fragile_:impacted_ice",
+    "fragile_:cracked_ice",
+    "fragile_:fractured_ice"
+  ]
+}
