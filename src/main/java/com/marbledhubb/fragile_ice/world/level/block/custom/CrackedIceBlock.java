@@ -29,7 +29,7 @@ public class CrackedIceBlock extends HalfTransparentBlock {
     @Override
     public void stepOn(final Level level, final BlockPos pos, final BlockState onState, final Entity entity) {
 
-        LivingEntity livingEntity = (LivingEntity) entity;
+        if (!(entity instanceof LivingEntity livingEntity)) return;
 
         if (level instanceof ServerLevel serverLevel && !serverLevel.getBlockTicks().hasScheduledTick(pos, this)) {
 
